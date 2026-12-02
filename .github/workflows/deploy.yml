@@ -37,7 +37,7 @@ jobs:
             cp src/modules/mining/mining_exchange_rate target/release/bot_data/
 
             echo ">>> Restarting service..."
-            sudo systemctl restart gipsobob
+            sudo -n systemctl restart gipsobob
 
             echo ">>> Status:"
-            sudo systemctl status gipsobob --no-pager
+            sudo -n systemctl status gipsobob --no-pager
