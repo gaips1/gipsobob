@@ -16,7 +16,11 @@ fn get_kys_list() -> &'static [String] {
     install_context = "User | Guild",
     interaction_context = "Guild | BotDm | PrivateChannel"
 )]
-pub async fn kys(ctx: Context<'_>) -> Result<(), Error> {
+pub async fn kys(
+    ctx: Context<'_>,
+    #[rename = "публично"]
+    #[description = "Показывать всем?"] is_public: Option<bool>,
+) -> Result<(), Error> {
     let list = get_kys_list();
     let choice = {
         let mut rng = rand::rng();
@@ -33,7 +37,7 @@ pub async fn kys(ctx: Context<'_>) -> Result<(), Error> {
 
         ctx.send(
             CreateReply::default()
-                .content("Вы восстали из пепла прямо перед Смертью и отняли у неё 500 бебр! Феникс не умирает просто так.")
+                .content("Вы восстали из пепла прямо перед Смертью и отняли у неё 500 бебр!")
                 .ephemeral(true),
         )
         .await?;
@@ -60,7 +64,7 @@ pub async fn kys(ctx: Context<'_>) -> Result<(), Error> {
                     .emoji('☠')
                     .style(serenity::ButtonStyle::Danger),
             ])])
-            .ephemeral(true),
+            .ephemeral(!is_public.unwrap_or_default()),
     )
     .await?;
 
@@ -72,6 +76,23 @@ pub async fn handle_kys_button(
     interaction: &serenity::ComponentInteraction,
     data: &Data,
 ) -> Result<(), Error> {
+    let author_id = match interaction.message.interaction_metadata.as_deref() {
+        Some(serenity::MessageInteractionMetadata::Command(meta)) => Some(meta.user.id),
+        _ => None,
+    };
+
+    if author_id != Some(interaction.user.id) {
+        let _ = interaction
+            .reply(
+                ctx,
+                serenity::CreateInteractionResponseMessage::default()
+                    .content("Бро убей себя сам")
+                    .ephemeral(true),
+            )
+            .await;
+        return Ok(());
+    }
+
     let list = get_kys_list();
 
     let choice = {
@@ -88,8 +109,9 @@ pub async fn handle_kys_button(
             .await;
 
         interaction.edit_reply(ctx, serenity::CreateInteractionResponseMessage::default()
-                .content("Вы восстали из пепла прямо перед Смертью и отняли у неё 500 бебр! Феникс не умирает просто так.")
-                .components(Vec::new())).await?;
+            .content("Вы восстали из пепла прямо перед Смертью и отняли у неё 500 бебр! Феникс не умирает просто так.")
+            .components(Vec::new())).await?;
+
         return Ok(());
     }
 

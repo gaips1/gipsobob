@@ -142,8 +142,8 @@ pub async fn sex(
             async move {
                 if press.user.id != user.id {
                     press.reply(ctx.serenity_context(), serenity::CreateInteractionResponseMessage::default()
-                            .content("Завидуй молча, это не тебе секс предлагали")
-                            .ephemeral(true)).await?;
+                        .content("Завидуй молча, это не тебе секс предлагали")
+                        .ephemeral(true)).await?;
                     return Ok(false);
                 }
 

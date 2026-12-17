@@ -1,5 +1,5 @@
-use sqlx::Row;
 use crate::types::*;
+use sqlx::Row;
 use std::time::Duration;
 
 const QUERY: &str = "\
