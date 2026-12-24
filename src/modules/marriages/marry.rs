@@ -11,7 +11,10 @@ use poise::serenity_prelude::Mentionable;
 )]
 pub async fn marry(
     ctx: Context<'_>,
-    #[description = "Кому предлагаете"] user: serenity::User,
+
+    #[rename = "с-кем"]
+    #[description = "Кому предлагаете"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     let pool = &ctx.data().pool;
 

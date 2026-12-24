@@ -11,7 +11,10 @@ use crate::types::*;
 )]
 pub async fn rob(
     ctx: Context<'_>,
-    #[description = "Кого грабить"] user: serenity::User,
+
+    #[rename = "кого"]
+    #[description = "Кого грабить"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     let pool = &ctx.data().pool;
 

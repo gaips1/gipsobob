@@ -141,10 +141,17 @@ async fn transfer(
 )]
 pub async fn transfer_slash_command(
     ctx: Context<'_>,
-    #[description = "Кому переводить"] user: serenity::User,
-    #[description = "Сумма в бебрах"] amount: f64,
+
+    #[description = "Кому переводить"]
+    #[rename = "кому"]
+    user: serenity::User,
+
+    #[description = "Сумма в бебрах"]
+    #[rename = "сколько"]
+    amount: f64,
 
     #[description = "Комментарий к переводу"]
+    #[rename = "комментарий"]
     #[max_length = 50]
     comment: Option<String>,
 ) -> Result<(), Error> {

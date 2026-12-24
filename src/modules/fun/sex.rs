@@ -23,7 +23,10 @@ const GIFS: [&str; 5] = [
 )]
 pub async fn sex(
     ctx: Context<'_>,
-    #[description = "Кому предлагается секс"] user: serenity::User,
+
+    #[rename = "с-кем"]
+    #[description = "Кому предлагается секс"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     if user.bot {
         ctx.send(CreateReply::default().content("Роботофил!").ephemeral(true))

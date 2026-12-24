@@ -47,7 +47,10 @@ static PETPET_FRAMES: LazyLock<Vec<PetFrame>> = LazyLock::new(|| {
 )]
 pub async fn pat(
     ctx: Context<'_>,
-    #[description = "Кого гладите"] user: serenity::User,
+
+    #[rename = "кого"]
+    #[description = "Кого гладите"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     if user.bot {
         ctx.send(
