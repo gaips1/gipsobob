@@ -40,12 +40,10 @@ async fn transfer(
         return Ok(());
     }
 
-    if let Some(c) = &comment {
-        if c.len() > 50 {
-            ctx.say("Длина комментария к переводу не может превышать 50 символов")
-                .await?;
-            return Ok(());
-        }
+    if comment.as_ref().is_some_and(|c| c.chars().count() > 50) {
+        ctx.say("Длина комментария к переводу не может превышать 50 символов")
+            .await?;
+        return Ok(());
     }
 
     let mut tx = pool.begin().await?;
@@ -140,7 +138,10 @@ pub async fn transfer_slash_command(
     ctx: Context<'_>,
     #[description = "Кому переводить"] user: serenity::User,
     #[description = "Сумма в бебрах"] amount: f64,
-    #[description = "Комментарий к переводу"] comment: Option<String>,
+
+    #[description = "Комментарий к переводу"]
+    #[max_length = 50]
+    comment: Option<String>,
 ) -> Result<(), Error> {
     transfer(ctx, user, amount, comment).await?;
     Ok(())
