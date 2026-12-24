@@ -48,11 +48,22 @@ async fn transfer(
 
     let mut tx = pool.begin().await?;
 
-    let author_balance: Decimal =
-        sqlx::query_scalar("SELECT balance FROM sbp_users WHERE id = $1 FOR UPDATE")
-            .bind::<i64>(ctx.author().id.into())
-            .fetch_one(&mut *tx)
-            .await?;
+    let author_id: i64 = ctx.author().id.into();
+    let user_id: i64 = user.id.into();
+
+    let rows: Vec<(i64, Decimal, bool)> = sqlx::query_as(
+        "SELECT id, balance, notifications FROM sbp_users WHERE id IN ($1, $2) ORDER BY id FOR UPDATE",
+    )
+    .bind(author_id)
+    .bind(user_id)
+    .fetch_all(&mut *tx)
+    .await?;
+
+    let author_balance = rows
+        .iter()
+        .find(|r| r.0 == author_id)
+        .map(|r| r.1)
+        .unwrap();
 
     if author_balance < amount {
         tx.rollback().await?;
@@ -60,13 +71,7 @@ async fn transfer(
         return Ok(());
     }
 
-    let user_sbp: Option<(Decimal, bool)> =
-        sqlx::query_as("SELECT balance, notifications FROM sbp_users WHERE id = $1 FOR UPDATE")
-            .bind::<i64>(user.id.into())
-            .fetch_optional(&mut *tx)
-            .await?;
-
-    let Some(user_sbp) = user_sbp else {
+    let Some(user_sbp) = rows.iter().find(|r| r.0 == user_id).map(|r| (r.1, r.2)) else {
         tx.rollback().await?;
         ctx.say(USER_UNAUTHORIZED_ERROR).await?;
         return Ok(());
@@ -74,13 +79,13 @@ async fn transfer(
 
     sqlx::query("UPDATE sbp_users SET balance = balance - $1 WHERE id = $2")
         .bind(amount)
-        .bind::<i64>(ctx.author().id.into())
+        .bind(author_id)
         .execute(&mut *tx)
         .await?;
 
     sqlx::query("UPDATE sbp_users SET balance = balance + $1 WHERE id = $2")
         .bind(amount)
-        .bind::<i64>(user.id.into())
+        .bind(user_id)
         .execute(&mut *tx)
         .await?;
 
