@@ -210,7 +210,10 @@ const KISS_GIFS: [&str; 5] = [
 )]
 pub async fn kiss(
     ctx: Context<'_>,
-    #[description = "Кого целуете"] user: serenity::User,
+
+    #[rename = "кого"]
+    #[description = "Кого целуете"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     if user.bot {
         ctx.send(CreateReply::default().content("Роботофил!").ephemeral(true))
@@ -273,7 +276,10 @@ const HUG_GIFS: [&str; 5] = [
 )]
 pub async fn hug(
     ctx: Context<'_>,
-    #[description = "Кого обнимаете"] user: serenity::User,
+
+    #[rename = "кого"]
+    #[description = "Кого обнимаете"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     if user.bot {
         ctx.send(CreateReply::default().content("Роботофил!").ephemeral(true))
@@ -336,7 +342,10 @@ const PUNCH_GIFS: [&str; 5] = [
 )]
 pub async fn punch(
     ctx: Context<'_>,
-    #[description = "Кого ударяете"] user: serenity::User,
+
+    #[rename = "кого"]
+    #[description = "Кого ударяете"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     if user.bot {
         ctx.send(CreateReply::default().content("Роботофил!").ephemeral(true))
@@ -433,7 +442,10 @@ pub async fn punch(
 )]
 pub async fn cumshot(
     ctx: Context<'_>,
-    #[description = "В кого камшотить"] user: serenity::User,
+
+    #[rename = "в-кого"]
+    #[description = "В кого камшотить"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     if user.bot {
         ctx.send(CreateReply::default().content("Роботофил!").ephemeral(true))
@@ -540,7 +552,10 @@ pub async fn cumshot(
 )]
 pub async fn blowjob(
     ctx: Context<'_>,
-    #[description = "Кому сосать"] user: serenity::User,
+
+    #[rename = "кому"]
+    #[description = "Кому сосать"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     if user.bot {
         ctx.send(CreateReply::default().content("Роботофил!").ephemeral(true))
@@ -629,7 +644,10 @@ pub async fn blowjob(
 )]
 pub async fn footjob(
     ctx: Context<'_>,
-    #[description = "Кому футджобить"] user: serenity::User,
+
+    #[rename = "кому"]
+    #[description = "Кому футджобить"]
+    user: serenity::User,
 ) -> Result<(), Error> {
     if user.bot {
         ctx.send(CreateReply::default().content("Роботофил!").ephemeral(true))

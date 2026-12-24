@@ -37,8 +37,14 @@ impl RpsChoice {
 )]
 pub async fn rps(
     ctx: Context<'_>,
-    #[description = "С кем играть"] user: serenity::User,
-    #[description = "Ставка в бебрах"] amount: Option<u64>,
+
+    #[rename = "с-кем"]
+    #[description = "С кем играть"]
+    user: serenity::User,
+
+    #[rename = "ставка"]
+    #[description = "Ставка в бебрах"]
+    amount: Option<u64>,
 ) -> Result<(), Error> {
     let pool = &ctx.data().pool;
 
