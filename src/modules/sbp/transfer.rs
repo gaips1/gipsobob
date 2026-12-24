@@ -59,11 +59,7 @@ async fn transfer(
     .fetch_all(&mut *tx)
     .await?;
 
-    let author_balance = rows
-        .iter()
-        .find(|r| r.0 == author_id)
-        .map(|r| r.1)
-        .unwrap();
+    let author_balance = rows.iter().find(|r| r.0 == author_id).map(|r| r.1).unwrap();
 
     if author_balance < amount {
         tx.rollback().await?;

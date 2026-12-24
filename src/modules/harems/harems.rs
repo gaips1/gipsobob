@@ -13,15 +13,13 @@ pub async fn harems(ctx: Context<'_>) -> Result<(), Error> {
     let pool = &ctx.data().pool;
 
     let harems: Vec<(i64, i64)> = sqlx::query_as(
-        "SELECT COUNT(all_users.id), h.author_id \
-        FROM users target_user \
-        INNER JOIN harems h ON target_user.harem_id = h.id \
-        INNER JOIN users all_users ON h.id = all_users.harem_id \
-        WHERE target_user.id = $1 \
+        "SELECT h.author_id, COUNT(u.id) AS members \
+        FROM harems h \
+        INNER JOIN users u ON u.harem_id = h.id \
         GROUP BY h.author_id \
+        ORDER BY members DESC \
         LIMIT 10;",
     )
-    .bind(ctx.author().id.get() as i64)
     .fetch_all(pool)
     .await?;
 
@@ -32,7 +30,7 @@ pub async fn harems(ctx: Context<'_>) -> Result<(), Error> {
 
     let mut text = String::new();
     for (i, &h) in harems.iter().enumerate() {
-        let _ = write!(text, "**{}.** <@{}> - {} пользователей\n", i + 1, h.1, h.0);
+        let _ = write!(text, "**{}.** <@{}> - {} пользователей\n", i + 1, h.0, h.1);
     }
 
     let embed = serenity::CreateEmbed::default()

@@ -19,7 +19,8 @@ fn get_kys_list() -> &'static [String] {
 pub async fn kys(
     ctx: Context<'_>,
     #[rename = "публично"]
-    #[description = "Показывать всем?"] is_public: Option<bool>,
+    #[description = "Показывать всем?"]
+    is_public: Option<bool>,
 ) -> Result<(), Error> {
     let list = get_kys_list();
     let choice = {
